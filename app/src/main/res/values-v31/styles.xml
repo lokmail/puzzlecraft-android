@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.PuzzleCraft.Splash" parent="Theme.PuzzleCraft.Base">
+        <item name="android:windowSplashScreenBackground">@color/puzzle_green</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/king_splash</item>
+    </style>
+    <style name="Theme.PuzzleCraft" parent="Theme.PuzzleCraft.Splash" />
+</resources>

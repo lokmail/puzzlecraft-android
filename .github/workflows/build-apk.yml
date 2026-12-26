@@ -1,0 +1,60 @@
+name: Build PuzzleCraft APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare Android SDK
+        shell: bash
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$SDKMANAGER" --version
+          "$SDKMANAGER" --licenses < <(yes) > /dev/null
+          "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build Debug APK
+        shell: bash
+        run: |
+          set -o pipefail
+          gradle --no-daemon :app:assembleDebug --stacktrace --console=plain 2>&1 | tee build-debug.log
+      - name: Prepare APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/PuzzleCraft_Android_v1.0.0_debug.apk
+          cd dist
+          sha256sum *.apk > SHA256SUMS.txt
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PuzzleCraft_Android_v1.0.0_debug
+          path: dist/
+          if-no-files-found: error
+      - name: Run Android Lint
+        run: gradle --no-daemon :app:lintDebug --stacktrace
+      - name: Upload QA Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-Lint
+          path: app/build/reports/lint-results-debug.*
+          if-no-files-found: ignore
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Build-Debug-Log
+          path: build-debug.log
+          if-no-files-found: ignore

@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">PuzzleCraft</string>
+    <string name="load_error">Could not connect to PuzzleCraft. Check your connection and try again.</string>
+    <string name="http_error">PuzzleCraft returned HTTP %1$d.</string>
+    <string name="renderer_error">PuzzleCraft stopped displaying the page. Try reconnecting.</string>
+    <string name="webview_error">Android WebView could not start. Check that a WebView provider is installed and enabled, then try again.</string>
+    <string name="navigation_error">This address cannot be opened inside PuzzleCraft.</string>
+    <string name="retry">Retry</string>
+    <string name="exit_title">Exit PuzzleCraft?</string>
+    <string name="stay">Stay</string>
+    <string name="exit">Exit</string>
+</resources>

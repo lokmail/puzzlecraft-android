@@ -1,0 +1,13 @@
+<resources>
+    <color name="puzzle_green">#123629</color>
+    <color name="puzzle_ivory">#FFF5DA</color>
+    <style name="Theme.PuzzleCraft.Base" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/legacy_launch</item>
+        <item name="android:statusBarColor">@color/puzzle_green</item>
+        <item name="android:navigationBarColor">@color/puzzle_green</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">@color/puzzle_ivory</item>
+    </style>
+    <style name="Theme.PuzzleCraft" parent="Theme.PuzzleCraft.Base" />
+</resources>
