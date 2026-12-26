@@ -1,6 +1,10 @@
-# PuzzleCraft Android 1.0.0
+# PuzzleCraft Android 1.0.1
 
 PuzzleCraft is a standalone Kotlin WebView client based on the supplied MC3JS Android project. It opens [the PuzzleCraft chess site](http://43.136.73.210/public/chess/) directly. It does not include or modify website code, server data, or MC3JS. The dedicated app ID is `com.puzzlecraft.client`; this app has its own WebView cookies and storage, so sign in again if needed.
+
+## Android 8.0 compatibility patch
+
+Removed the API 27-only navigation bar attribute from the base theme. The minimum SDK remains API 26 (Android 8.0). Android Lint remains enabled. Run the fresh GitHub Actions build, then verify installation and puzzle play on an Android 8.0 device with its available WebView provider.
 
 ## Behavior
 
@@ -11,7 +15,7 @@ PuzzleCraft is a standalone Kotlin WebView client based on the supplied MC3JS An
 
 ## Build on GitHub from Windows VS Code
 
-1. Rename `PuzzleCraft_Android_v1.0.0_Source.html` to `PuzzleCraft_Android_v1.0.0_Source.zip`. It is a ZIP renamed for delivery, not an HTML page or an installable APK.
+1. Rename `PuzzleCraft_Android_v1.0.1_Source.html` to `PuzzleCraft_Android_v1.0.1_Source.zip`. It is a ZIP renamed for delivery, not an HTML page or an installable APK.
 2. Extract the ZIP to a new folder. Open the folder containing `settings.gradle.kts` in VS Code.
 3. Create a new, empty **private** GitHub repository named `puzzlecraft-android`. Do not initialize the repository with a README, license or .gitignore. Keep it separate from the MC3JS repository. Authenticate with GitHub if prompted.
 4. In the VS Code PowerShell terminal run, after replacing `YOUR_GITHUB_USERNAME` (or the owner if different):
@@ -24,11 +28,22 @@ git remote add origin "https://github.com/YOUR_GITHUB_USERNAME/puzzlecraft-andro
 git push -u origin main
 ```
 
-5. In GitHub, go to **Actions > Build PuzzleCraft APK**. Open the successful run and download the `PuzzleCraft_Android_v1.0.0_debug` artifact. Extract `PuzzleCraft_Android_v1.0.0_debug.apk` and `SHA256SUMS.txt` from that artifact ZIP. Install the APK on Android, allowing installation from the app opening it only if prompted. This is a debug build for testing, not a Play Store release.
+5. In GitHub, go to **Actions > Build PuzzleCraft APK**. Open the successful run and download the `PuzzleCraft_Android_v1.0.1_debug` artifact. Extract `PuzzleCraft_Android_v1.0.1_debug.apk` and `SHA256SUMS.txt` from that artifact ZIP. Install the APK on Android, allowing installation from the app opening it only if prompted. This is a debug build for testing, not a Play Store release.
 
-The workflow uses JDK 17, Gradle 8.9, Android Gradle Plugin 8.7.3, Kotlin 2.0.21, compile/target API 35, and minimum API 26 (Android 8.0). It also runs Android lint. No local Android SDK is required to push the project. To check the downloaded APK on Windows, run `Get-FileHash .\PuzzleCraft_Android_v1.0.0_debug.apk -Algorithm SHA256` and compare with `SHA256SUMS.txt`.
+The workflow uses JDK 17, Gradle 8.9, Android Gradle Plugin 8.7.3, Kotlin 2.0.21, compile/target API 35, and minimum API 26 (Android 8.0). It also runs Android lint. No local Android SDK is required to push the project. To check the downloaded APK on Windows, run `Get-FileHash .\PuzzleCraft_Android_v1.0.1_debug.apk -Algorithm SHA256` and compare with `SHA256SUMS.txt`.
 
 **Updating an installed copy:** Fresh GitHub runners may generate different debug signing keys. If Android rejects a later build as an update, do not uninstall before checking whether you need any local app data. For repeated in-place updates, set up a persistent signing key stored outside the repository, using GitHub Actions secrets if building in CI. Never commit the keystore or passwords.
+
+## Update an existing repository
+
+Extract this version into a separate folder. Copy the following four files into the corresponding paths in your existing PuzzleCraft repository (including the hidden `.github` folder). In VS Code PowerShell, run from that repository root:
+
+```powershell
+git add -- app/src/main/res/values/styles.xml app/build.gradle.kts .github/workflows/build-apk.yml README.md
+git diff --cached --stat
+git commit -m "Fix Android 8.0 compatibility in PuzzleCraft 1.0.1"
+git push
+```
 
 ## First device test
 
